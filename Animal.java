@@ -27,7 +27,7 @@ public abstract class Animal {
     public abstract String getType();
 
     public void breathe() {
-        energy -= 5;
+        if (energy > 0) energy -= 5;
         System.out.println("  " + name + " breathes.  Energy -> " + energy);
     }
 
