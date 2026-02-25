@@ -1,9 +1,11 @@
 /**
- * Omnivore — an animal that eats both plants and meat.
- * Balanced starting energy and mid-range energy gain.
+ * Omnivore represents an animal that eats both plants and meat.
+ *
+ * <p>Balanced starting energy (50) and mid-range gain (20) per meal.</p>
  */
 public class Omnivore extends Animal {
 
+    /** @param name display name of the animal */
     public Omnivore(String name) {
         super(name, 50);
     }
