@@ -13,6 +13,13 @@ public class Ecosystem {
         this.animals  = new ArrayList<>();
     }
 
+    public void printBanner() {
+        String banner = "*** " + location.toUpperCase() + " ECOSYSTEM ***";
+        System.out.println("=".repeat(banner.length() + 4));
+        System.out.println("  " + banner);
+        System.out.println("=".repeat(banner.length() + 4));
+    }
+
     public void addAnimal(Animal a) {
         animals.add(a);
         System.out.println("  + " + a.getName() + " (" + a.getType() +
