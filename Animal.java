@@ -1,20 +1,24 @@
 /**
  * Abstract base class representing a generic animal in the ecosystem.
- * Demonstrates data abstraction and encapsulation.
+ *
+ * <p>Encapsulates name, energy, and age. Subclasses must implement
+ * {@link #eat()} and {@link #getType()} to define species-specific behaviour.</p>
  */
 public abstract class Animal {
+
+    // Energy cost per breath cycle
+    private static final int BREATH_COST = 5;
 
     private String name;
     private int energy;
     private int age;
 
     public Animal(String name, int energy) {
-        this.name = name;
+        this.name   = name;
         this.energy = energy;
-        this.age = 0;
+        this.age    = 0;
     }
 
-    // Getters & Setters
     public String getName()        { return name; }
     public int    getEnergy()      { return energy; }
     public void   setEnergy(int e) { energy = e; }
@@ -22,12 +26,11 @@ public abstract class Animal {
     public void   growOlder()      { age++; }
     public boolean isAlive()       { return energy > 0; }
 
-    // Abstract methods — subclasses must implement
     public abstract void eat();
     public abstract String getType();
 
     public void breathe() {
-        if (energy > 0) energy -= 5;
+        if (energy > 0) energy -= BREATH_COST;
         System.out.println("  " + name + " breathes.  Energy -> " + energy);
     }
 
@@ -36,7 +39,6 @@ public abstract class Animal {
                           getType(), name, age, energy);
     }
 
-    // Overloaded status methods
     public String status() {
         return name + " is " + (isAlive() ? "alive" : "dead");
     }
