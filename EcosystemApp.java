@@ -1,6 +1,10 @@
+import java.util.ArrayList;
+
 /**
- * Entry point for the Ecosystem Simulation.
- * Demonstrates OOP concepts: polymorphism, dynamic binding, overloading.
+ * EcosystemApp — entry point for the Ecosystem Simulation.
+ *
+ * <p>Creates a forest ecosystem, populates it with four animals,
+ * runs three simulation rounds, and prints a final report.</p>
  */
 public class EcosystemApp {
 
@@ -37,7 +41,7 @@ public class EcosystemApp {
         System.out.println(wolf.status(true));
         System.out.println(bear.status(false));
 
-        // Fixed array + string demo
+        // Fixed array + string manipulation demo
         System.out.println("\n--- Array & String Demo ---");
         Animal[] array = { rabbit, deer, wolf, bear };
         for (Animal a : array) {
