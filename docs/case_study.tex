@@ -1,0 +1,561 @@
+\documentclass[12pt, a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────────────────────
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{parskip}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+\usepackage{authblk}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    urlcolor=blue!60!black,
+    citecolor=blue!60!black
+}
+
+% ── Java code listing style ──────────────────────────────────────────────────
+\definecolor{codebg}{RGB}{245,247,250}
+\definecolor{codeframe}{RGB}{200,210,225}
+\definecolor{javakw}{RGB}{0,0,180}
+\definecolor{javastr}{RGB}{0,128,0}
+\definecolor{javacomment}{RGB}{105,105,105}
+\definecolor{javaann}{RGB}{100,0,150}
+
+\lstdefinestyle{java}{
+    language=Java,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{javakw}\bfseries,
+    stringstyle=\color{javastr},
+    commentstyle=\color{javacomment}\itshape,
+    numberstyle=\tiny\color{gray},
+    numbers=left,
+    numbersep=8pt,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    captionpos=b,
+    morekeywords={abstract, override, ArrayList},
+    emph={@Override},
+    emphstyle=\color{javaann}
+}
+\lstset{style=java}
+
+% ── Section title formatting ─────────────────────────────────────────────────
+\titleformat{\section}{\large\bfseries\color{blue!60!black}}{{\thesection}}{1em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{blue!40!black}}{\thesubsection}{1em}{}
+
+% ── Header / Footer ──────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\small OOP Case Study}
+\lhead{\small Ecosystem Simulation in Java}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{15pt}
+
+% ── Highlight box ────────────────────────────────────────────────────────────
+\tcbuselibrary{skins, breakable}
+\newtcolorbox{conceptbox}[1]{
+    colback=blue!5!white,
+    colframe=blue!50!black,
+    fonttitle=\bfseries,
+    title=#1,
+    breakable
+}
+
+% ── Author & Title metadata ───────────────────────────────────────────────────
+\title{%
+    {\LARGE\bfseries Ecosystem Simulation}\\[0.5em]
+    {\large A Case Study in Object-Oriented Programming}\\[0.3em]
+    {\normalsize\itshape Demonstrating Core OOP Concepts through a Java-based Ecosystem Model}
+}
+
+\author[1]{Sarvesh Kolte\thanks{Corresponding author: \href{mailto:sarvesh.kolte@aissmsioit.org}{sarvesh.kolte@aissmsioit.org}}}
+\author[1]{Dr.\ Meenakshi Thalor}
+\author[1]{Sumeet Koli}
+\author[1]{Siddhesh Khiratkar}
+\affil[1]{\small AISSMS Institute of Information Technology, Pune, India}
+
+\date{\today}
+
+% ════════════════════════════════════════════════════════════════════════════
+\begin{document}
+
+\maketitle
+\thispagestyle{fancy}
+
+% ── Abstract ─────────────────────────────────────────────────────────────────
+\begin{abstract}
+\noindent
+Object-Oriented Programming (OOP) is a core paradigm in software engineering, used to build complex systems from reusable and maintainable class structures [1]. This paper examines an \textbf{Ecosystem Simulation} written in Java, designed to cover the main OOP concepts taught at undergraduate level within a single, readable program. The simulation represents a forest environment where herbivores, carnivores, and omnivores each follow energy-based lifecycle rules. Ten OOP concepts are identified and discussed through the code: \textit{classes and objects, data abstraction, encapsulation, inheritance, polymorphism, dynamic binding, message passing, method overloading, arrays and strings,} and \textit{control structures} [2, 3]. The design is assessed against established principles including the Open/Closed Principle [4] and Separation of Concerns [5]. The paper argues that a small, well-structured Java program is sufficient to cover the full range of introductory OOP theory, and closes with suggestions for extending the simulation.
+
+\medskip
+\noindent\textbf{Keywords:} Object-Oriented Programming, Java, Encapsulation, Inheritance, Polymorphism, Dynamic Binding, Software Design, Case Study
+\end{abstract}
+
+\newpage
+
+% ── Table of Contents ────────────────────────────────────────────────────────
+\tableofcontents
+\newpage
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Introduction}
+
+Object-Oriented Programming (OOP) organises software around \textit{data} (objects) rather than procedures and logic [1]. This approach lets developers structure programs to reflect real-world entities directly in code, and has been widely used in industry since the adoption of languages such as C++, Java, and Python [7].
+
+The program examined here is an \textbf{Ecosystem Simulation} written in Java [6], modelling a food-chain environment containing herbivores, carnivores, and omnivores. Though small in scale, it covers the main pillars of OOP: \textit{abstraction, encapsulation, inheritance, polymorphism, dynamic binding,} and \textit{message passing} [2], as well as practical constructs including method overloading, arrays, strings, and control structures [3].
+
+\subsection{Objectives}
+\begin{itemize}[leftmargin=2em]
+    \item Identify and explain each OOP concept present in the program.
+    \item Assess whether the design choices follow sound OOP principles [4].
+    \item Show class relationships using a UML-style diagram [8].
+    \item Review the program output against the intended simulation behaviour.
+\end{itemize}
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Program Overview}
+
+The program is structured across six classes housed in a single file \texttt{EcosystemApp.java}:
+
+\begin{center}
+\begin{tabular}{>{\bfseries}l l}
+    \toprule
+    Class & Role \\
+    \midrule
+    \texttt{Animal}       & Abstract base class defining shared attributes and behaviours \\
+    \texttt{Herbivore}    & Concrete subclass; animals that eat plants \\
+    \texttt{Carnivore}    & Concrete subclass; animals that hunt prey \\
+    \texttt{Omnivore}     & Concrete subclass; animals that eat both \\
+    \texttt{Ecosystem}    & Container class; manages and simulates the collection of animals \\
+    \texttt{EcosystemApp} & Main driver; creates objects and runs the simulation \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Class Hierarchy Diagram}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    class/.style={rectangle, draw=blue!50!black, fill=blue!8, rounded corners=3pt,
+                  minimum width=3.2cm, minimum height=1cm, align=center,
+                  font=\ttfamily\small},
+    abstract/.style={rectangle, draw=blue!70!black, fill=blue!15, rounded corners=3pt,
+                     minimum width=3.5cm, minimum height=1.1cm, align=center,
+                     font=\ttfamily\small\itshape},
+    arr/.style={-{Triangle[open]}, thick, blue!60!black},
+    >=latex
+]
+    \node[abstract] (animal) {\textit{$\langle\langle$abstract$\rangle\rangle$}\\Animal};
+    \node[class, below left=1.8cm and 2.5cm of animal]  (herb) {Herbivore};
+    \node[class, below=1.8cm of animal]                  (omni) {Omnivore};
+    \node[class, below right=1.8cm and 2.5cm of animal] (carn) {Carnivore};
+    \node[class, right=3.5cm of animal] (eco) {Ecosystem};
+
+    \draw[arr] (herb) -- (animal);
+    \draw[arr] (omni) -- (animal);
+    \draw[arr] (carn) -- (animal);
+    \draw[dashed, -{Latex}, blue!50!black, thick]
+        (eco) -- node[above, font=\scriptsize]{contains} (animal);
+\end{tikzpicture}
+\caption{UML-style class hierarchy of the Ecosystem Simulation [8]}
+\end{figure}
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{OOP Concepts in the Program}
+
+\subsection{Classes and Objects}
+
+A \textbf{class} defines the state (fields) and behaviour (methods) of its instances [1], while an \textbf{object} is a specific instance of that class created at runtime [6].
+
+In the program, \texttt{Animal} is the class definition, and \texttt{rabbit}, \texttt{wolf}, and \texttt{bear} are individual objects created in \texttt{main()}:
+
+\begin{lstlisting}[caption={Object instantiation in \texttt{EcosystemApp.main()}}]
+Animal rabbit = new Herbivore("Rabbit", "grass");
+Animal deer   = new Herbivore("Deer",   "leaves");
+Animal wolf   = new Carnivore("Wolf",   "deer");
+Animal bear   = new Omnivore("Bear");
+\end{lstlisting}
+
+Each object holds its own copy of the fields \texttt{name}, \texttt{energy}, and \texttt{age}, independent of every other object.
+
+\subsection{Data Abstraction}
+
+\textbf{Abstraction} means showing only what is necessary and hiding the internal details [2]. The \texttt{Animal} class is declared \texttt{abstract} so it cannot be instantiated on its own. It specifies \textit{what} an animal must be able to do, leaving the \textit{how} to each subclass:
+
+\begin{lstlisting}[caption={Abstract class and abstract methods in \texttt{Animal}}]
+abstract class Animal {
+    public abstract void eat();       // no implementation here
+    public abstract String getType();
+    ...
+}
+\end{lstlisting}
+
+Every concrete subclass must provide its own implementation of these methods, which keeps the interface consistent across all animal types [5].
+
+\subsection{Encapsulation}
+
+\textbf{Encapsulation} bundles a class's data and methods together while blocking direct access to internal fields from outside [4]. In \texttt{Animal}, all fields are \texttt{private} and can only be read or modified through accessor methods:
+
+\begin{lstlisting}[caption={Encapsulated fields and accessors in \texttt{Animal}}]
+private String name;
+private int    energy;
+private int    age;
+
+public String getName()        { return name; }
+public int    getEnergy()      { return energy; }
+public void   setEnergy(int e) { energy = e; }
+\end{lstlisting}
+
+\begin{conceptbox}{Why Encapsulation Matters}
+Without encapsulation, any class could write an arbitrary or invalid value directly into \texttt{energy}, producing incorrect simulation results. Channelling all writes through \texttt{setEnergy()} means any future validation logic only needs to be written in one place, without touching any other class [4].
+\end{conceptbox}
+
+\subsection{Inheritance}
+
+\textbf{Inheritance} lets a subclass take on the fields and methods of a parent class, avoiding code duplication and expressing an \textit{is-a} relationship between types [3].
+
+\begin{lstlisting}[caption={Inheritance in \texttt{Herbivore}}]
+class Herbivore extends Animal {
+    private String favoritePlant;
+
+    public Herbivore(String name, String favoritePlant) {
+        super(name, 40);    // delegates to Animal constructor
+        this.favoritePlant = favoritePlant;
+    }
+    ...
+}
+\end{lstlisting}
+
+Each subclass adds its own field and overrides behaviour where needed:
+
+\begin{center}
+\begin{tabular}{lll}
+    \toprule
+    Subclass & Extra Field & Starting Energy \\
+    \midrule
+    \texttt{Herbivore} & \texttt{favoritePlant} & 40 \\
+    \texttt{Carnivore} & \texttt{prey}           & 60 \\
+    \texttt{Omnivore}  & (none)                  & 50 \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Polymorphism}
+
+\textbf{Polymorphism} allows objects from different subclasses to be referenced through their common parent type, while still executing their own version of a method [2]. The \texttt{eat()} method is declared abstract in \texttt{Animal} and given a distinct implementation in each subclass:
+
+\begin{lstlisting}[caption={Polymorphic \texttt{eat()} across subclasses}]
+// Herbivore
+@Override
+public void eat() {
+    setEnergy(getEnergy() + 15);
+    System.out.println(getName() + " munches " + favoritePlant + "...");
+}
+
+// Carnivore
+@Override
+public void eat() {
+    setEnergy(getEnergy() + 25);
+    System.out.println(getName() + " hunts " + prey + "...");
+}
+
+// Omnivore
+@Override
+public void eat() {
+    setEnergy(getEnergy() + 20);
+    System.out.println(getName() + " eats plants & meat...");
+}
+\end{lstlisting}
+
+The \texttt{@Override} annotation causes a compile-time error if the method signature does not match the parent, which catches typos early [6].
+
+\subsection{Dynamic Binding}
+
+\textbf{Dynamic binding}, also called late binding, means the JVM selects which overridden method to call based on the actual type of the object at \textbf{runtime}, not the type of the reference variable [1]. In \texttt{Ecosystem.simulate()}, every animal is stored as an \texttt{Animal} reference, yet each correctly executes its own version of \texttt{eat()}:
+
+\begin{lstlisting}[caption={Dynamic binding in the simulation loop}]
+for (Animal a : animals) {     // a is declared as Animal...
+    if (a.isAlive()) {
+        a.eat();               // ...correct subclass eat() called at runtime
+        a.breathe();
+        a.growOlder();
+    }
+}
+\end{lstlisting}
+
+When \texttt{a} refers to a \texttt{Wolf} object, \texttt{a.eat()} dispatches to \texttt{Carnivore.eat()}. When it refers to a \texttt{Rabbit}, it dispatches to \texttt{Herbivore.eat()}. The JVM makes this decision at runtime [3].
+
+\subsection{Message Passing}
+
+\textbf{Message passing} is how objects interact in OOP: one object calls a method on another, which is the standard way of requesting that an object carry out some action [1].
+
+\begin{lstlisting}[caption={Message passing between objects}]
+forest.addAnimal(rabbit);   // forest receives: "add this animal"
+a.eat();                    // animal receives: "eat now"
+a.breathe();                // animal receives: "breathe now"
+a.growOlder();              // animal receives: "age by one"
+\end{lstlisting}
+
+This keeps the sender and receiver loosely coupled. \texttt{EcosystemApp} has no knowledge of the internal logic of \texttt{forest.addAnimal()}; it only needs to know the method signature [5].
+
+\subsection{Method Overloading}
+
+\textbf{Method overloading} is when a class defines two or more methods with the same name but different parameter lists [2]. The compiler picks the correct version based on the arguments at the call site, making this a form of static (compile-time) polymorphism. \texttt{Animal} provides two versions of \texttt{status()}:
+
+\begin{lstlisting}[caption={Overloaded \texttt{status()} methods in \texttt{Animal}}]
+// Version 1 - no parameters
+public String status() {
+    return name + " is " + (isAlive() ? "alive" : "dead");
+}
+
+// Version 2 - boolean parameter for verbose output
+public String status(boolean verbose) {
+    if (!verbose) return status();
+    return String.format("%s [%s] - Age: %d, Energy: %d, Alive: %b",
+                         name, getType(), age, energy, isAlive());
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Calling overloaded methods in \texttt{main()}}]
+System.out.println(rabbit.status());       // compact output
+System.out.println(wolf.status(true));     // verbose output
+\end{lstlisting}
+
+\subsection{Arrays and Strings}
+
+The program uses both a \textbf{dynamic array} (\texttt{ArrayList}) inside \texttt{Ecosystem} and a \textbf{fixed-size array} in \texttt{main()}, along with several standard \texttt{String} methods [3]:
+
+\begin{lstlisting}[caption={ArrayList and fixed array usage}]
+// Dynamic array inside Ecosystem
+private ArrayList<Animal> animals = new ArrayList<>();
+animals.add(a);
+
+// Fixed array in main()
+Animal[] array = { rabbit, deer, wolf, bear };
+for (Animal a : array) {
+    String n = a.getName();
+    System.out.println(n + " -> " + n.length() + " characters");
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={String manipulation in \texttt{Ecosystem.report()}}]
+String header = "ECOSYSTEM REPORT - " + location.toUpperCase();
+String line   = "=".repeat(header.length() + 4);
+\end{lstlisting}
+
+String methods used include \texttt{toUpperCase()}, \texttt{repeat()}, \texttt{length()}, and \texttt{String.format()}, all drawn from the standard Java library [6].
+
+\subsection{Control Structures}
+
+Three standard control structures appear throughout the program [3]:
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{For loop} -- drives the multi-round simulation in \texttt{main()}:
+\begin{lstlisting}
+for (int round = 1; round <= totalRounds; round++) {
+    forest.simulate();
+}
+\end{lstlisting}
+
+    \item \textbf{For-each loop} -- iterates over the \texttt{ArrayList} of animals:
+\begin{lstlisting}
+for (Animal a : animals) { ... }
+\end{lstlisting}
+
+    \item \textbf{If-else} -- determines whether an animal acts or is reported dead:
+\begin{lstlisting}
+if (a.isAlive()) {
+    a.eat(); a.breathe(); a.growOlder();
+} else {
+    System.out.println(a.getName() + " has perished.");
+}
+\end{lstlisting}
+\end{itemize}
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Sample Program Output}
+
+The following is the expected console output when the program runs for three rounds:
+
+\begin{lstlisting}[language={}, basicstyle=\ttfamily\footnotesize\color{white},
+    backgroundcolor=\color{black!88}, frame=none, numbers=none]
++==============================+
+|   ECOSYSTEM SIMULATION OOP   |
++==============================+
+
+Populating ecosystem...
+  + Rabbit (Herbivore) joined the ecosystem.
+  + Deer   (Herbivore) joined the ecosystem.
+  + Wolf   (Carnivore) joined the ecosystem.
+  + Bear   (Omnivore)  joined the ecosystem.
+
+[Round 1]
+--- Simulating: Tropical Forest ---
+  Rabbit munches grass.      Energy -> 55
+  Rabbit breathes.           Energy -> 50
+  Deer   munches leaves.     Energy -> 55
+  Deer   breathes.           Energy -> 50
+  Wolf   hunts deer.         Energy -> 85
+  Wolf   breathes.           Energy -> 80
+  Bear   eats plants & meat. Energy -> 70
+  Bear   breathes.           Energy -> 65
+...
+
+=== ECOSYSTEM REPORT - TROPICAL FOREST ===
+  Type       | Name   | Age |  Energy
+  --------------------------------------
+  Herbivore  | Rabbit |   3 |      55
+  Herbivore  | Deer   |   3 |      55
+  Carnivore  | Wolf   |   3 |      90
+  Omnivore   | Bear   |   3 |      75
+\end{lstlisting}
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Design Analysis}
+
+\subsection{Strengths of the Design}
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Extensibility:} To add a new animal type such as \texttt{Scavenger}, a developer only needs to write a new subclass implementing \texttt{eat()} and \texttt{getType()}. No existing code needs to change, which is the intent of the \textit{Open/Closed Principle} [4].
+
+    \item \textbf{Separation of Concerns:} \texttt{Ecosystem} is only responsible for running the simulation loop. Each \texttt{Animal} subclass is only responsible for its own feeding behaviour. Keeping these concerns separate makes each class easier to read, test, and modify without affecting the others [5].
+
+    \item \textbf{Uniform Interface:} All animals are held as \texttt{Animal} references, so \texttt{Ecosystem} never needs to check which subtype it is working with. The correct behaviour is selected automatically through polymorphism [2].
+\end{itemize}
+
+\subsection{Limitations and Possible Enhancements}
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{No inter-animal interaction:} When a \texttt{Carnivore} calls \texttt{eat()}, the prey animal's energy is not affected. Modelling real predation would require passing a prey object into the method and updating its state directly.
+
+    \item \textbf{No interfaces:} The program relies solely on class-based inheritance. Adding Java \texttt{interface} types such as \texttt{Reproducible} or \texttt{Migratory} would illustrate interface-based polymorphism, which is common in production Java code [5].
+
+    \item \textbf{Fixed energy costs:} Every call to \texttt{breathe()} deducts the same amount regardless of animal type. Tying this cost to an animal's size or the current environment would make the simulation more accurate.
+\end{itemize}
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Concept Summary Table}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{>{\bfseries}p{4cm} p{5cm} p{5cm}}
+    \toprule
+    \textbf{OOP Concept} & \textbf{Where in Code} & \textbf{How Demonstrated} \\
+    \midrule
+    Classes \& Objects
+        & All classes; \texttt{main()} method
+        & Blueprint definitions and runtime instantiation \\
+    Data Abstraction
+        & \texttt{abstract class Animal}
+        & Abstract methods hide implementation details \\
+    Encapsulation
+        & \texttt{private} fields + getters/setters in \texttt{Animal}
+        & Controlled access to internal state \\
+    Inheritance
+        & \texttt{Herbivore}, \texttt{Carnivore}, \texttt{Omnivore extends Animal}
+        & Subclasses reuse and extend parent behaviour \\
+    Polymorphism
+        & \texttt{eat()}, \texttt{getType()} in each subclass
+        & Same method name, different behaviour per type \\
+    Dynamic Binding
+        & \texttt{Ecosystem.simulate()} loop
+        & Method resolved at runtime by JVM \\
+    Message Passing
+        & \texttt{forest.addAnimal()}, \texttt{a.eat()}, etc.
+        & Objects communicate via method calls \\
+    Method Overloading
+        & \texttt{Animal.status()} / \texttt{status(boolean)}
+        & Same name, different parameter signatures \\
+    Arrays \& Strings
+        & \texttt{ArrayList<Animal>}, fixed \texttt{Animal[]}, \texttt{String.format()}
+        & Dynamic and static collections; String API \\
+    Control Structures
+        & \texttt{simulate()}, \texttt{main()}
+        & \texttt{for}, \texttt{for-each}, \texttt{if-else} loops \\
+    \bottomrule
+\end{tabular}
+\caption{Summary of OOP concepts demonstrated in the Ecosystem Simulation}
+\end{table}
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Conclusion}
+
+This paper has examined a Java-based Ecosystem Simulation as a way to walk through ten OOP concepts in a single, contained program. The six classes (\texttt{Animal}, \texttt{Herbivore}, \texttt{Carnivore}, \texttt{Omnivore}, \texttt{Ecosystem}, and \texttt{EcosystemApp}) were each analysed with reference to the concepts they illustrate, supported by code excerpts from the actual implementation.
+
+The design holds up well against standard software engineering principles. \textbf{Data abstraction} through the \texttt{abstract} class gives all animal types a shared contract that any new subclass must honour [1]. \textbf{Encapsulation} of fields behind accessor methods means the internal state of each animal cannot be corrupted by outside classes, and any validation logic only needs to be written in one place [4]. \textbf{Inheritance} removes repeated code across the three subclasses. \textbf{Polymorphism} and \textbf{dynamic binding} let the simulation loop treat all animals identically while still running the right behaviour for each one, which is the practical meaning of the Liskov Substitution Principle [5]. \textbf{Message passing} keeps the driver class from needing to know anything about the internals of \texttt{Ecosystem} or the individual animal classes, and \textbf{method overloading} gives callers a choice of output detail without requiring differently named methods [2].
+
+The ecosystem setting works well for teaching OOP because the mapping between the problem and the code is intuitive. Animals are objects, shared traits belong in a base class, different feeding strategies are overridden methods, and the forest coordinating its inhabitants resembles the container and manager patterns common in production Java code [3]. When a domain maps this cleanly onto a class hierarchy, the result is code that is readable without prior knowledge of the implementation, which is one of the main benefits OOP offers in practice [7].
+
+Several extensions are worth considering. Adding Java \texttt{interface} types would cover interface-based polymorphism, a gap in the current design. Making energy consumption depend on animal attributes rather than a hardcoded constant would improve realism. The most useful change would be true predation, where a \texttt{Carnivore} receives a reference to a live \texttt{Herbivore} and reduces its energy directly. This would exercise more complex object interaction and move the simulation toward a genuine agent-based model [5].
+
+Overall, the program shows that a small, well-structured Java application can cover the main OOP concepts at introductory level. Program size does not determine whether a design is good; structure does.
+
+% ════════════════════════════════════════════════════════════════════════════
+\newpage
+
+\begin{thebibliography}{9}
+
+\bibitem{booch2007}
+G.\ Booch, R.\ A.\ Maksimchuk, M.\ W.\ Engle, B.\ J.\ Young, J.\ Conallen, and K.\ A.\ Houston,
+\textit{Object-Oriented Analysis and Design with Applications}, 3rd~ed.
+Upper Saddle River, NJ, USA: Addison-Wesley Professional, 2007.
+
+\bibitem{eckel2006}
+B.\ Eckel,
+\textit{Thinking in Java}, 4th~ed.
+Upper Saddle River, NJ, USA: Prentice Hall, 2006.
+
+\bibitem{deitel2017}
+P.\ J.\ Deitel and H.\ M.\ Deitel,
+\textit{Java: How to Program, Early Objects}, 11th~ed.
+Hoboken, NJ, USA: Pearson, 2017.
+
+\bibitem{martin2003}
+R.\ C.\ Martin,
+\textit{Agile Software Development: Principles, Patterns, and Practices}.
+Upper Saddle River, NJ, USA: Prentice Hall, 2003.
+
+\bibitem{gamma1994}
+E.\ Gamma, R.\ Helm, R.\ Johnson, and J.\ Vlissides,
+\textit{Design Patterns: Elements of Reusable Object-Oriented Software}.
+Reading, MA, USA: Addison-Wesley, 1994.
+
+\bibitem{gosling2014}
+J.\ Gosling, B.\ Joy, G.\ Steele, G.\ Bracha, and A.\ Buckley,
+\textit{The Java Language Specification}, Java SE~8~ed.
+Redwood City, CA, USA: Oracle America, 2014.
+[Online]. Available: \url{https://docs.oracle.com/javase/specs/}
+
+\bibitem{stroustrup2013}
+B.\ Stroustrup,
+\textit{The C++ Programming Language}, 4th~ed.
+Upper Saddle River, NJ, USA: Addison-Wesley, 2013.
+
+\bibitem{fowler2003}
+M.\ Fowler,
+\textit{UML Distilled: A Brief Guide to the Standard Object Modeling Language}, 3rd~ed.
+Boston, MA, USA: Addison-Wesley, 2003.
+
+\end{thebibliography}
+
+\end{document}
