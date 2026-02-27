@@ -43,7 +43,7 @@ public class Ecosystem {
         String header = "ECOSYSTEM REPORT - " + location.toUpperCase();
         String line   = "=".repeat(header.length() + 4);
         System.out.println("\n" + line);
-        System.out.println("  " + header);
+        System.out.println("  " + header.trim());
         System.out.println(line);
         System.out.printf("  %-10s | %-10s | %-6s | %s%n",
                           "Type", "Name", "Age", "Energy");
